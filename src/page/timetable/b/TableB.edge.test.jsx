@@ -174,7 +174,7 @@ test("참여자 목록을 처음부터 못 불러오면 안내와 다시 불러�
   expect(screen.getByRole("button", { name: /^민준/ })).toBeInTheDocument();
 });
 
-test("1분 새로고침이 실패하면 한 번만 알리고 화면은 이전 자료 그대로다", async () => {
+test("돌아올 때 새로고침이 실패하면 한 번만 알리고 화면은 이전 자료 그대로다", async () => {
   jest.useFakeTimers();
   await renderB({ users: [{ name: "민준", availableTimes: ["2026-09-28-10:00"] }] });
   await act(async () => {
@@ -183,17 +183,38 @@ test("1분 새로고침이 실패하면 한 번만 알리고 화면은 이전 �
   await screen.findByRole("heading", { name: "모임" });
   getAllSchedule.mockResolvedValue(undefined);
   await act(async () => {
-    jest.advanceTimersByTime(60000);
+    document.dispatchEvent(new Event("visibilitychange"));
   });
   expect(await screen.findByText("새 정보를 불러오지 못했어요. 연결을 확인해 주세요.")).toBeInTheDocument();
   await act(async () => {
     jest.advanceTimersByTime(3000);
   });
   await act(async () => {
-    jest.advanceTimersByTime(60000);
+    document.dispatchEvent(new Event("visibilitychange"));
   });
   expect(screen.queryByText("새 정보를 불러오지 못했어요. 연결을 확인해 주세요.")).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: /^민준/ })).toBeInTheDocument();
+});
+
+test("보고 있는 동안에는 시간이 지나도 다시 불러오지 않고, 다른 탭에 갔다 돌아오면 불러온다", async () => {
+  jest.useFakeTimers();
+  await renderB({ users: [{ name: "민준", availableTimes: [] }] });
+  await act(async () => {
+    await Promise.resolve();
+  });
+  await screen.findByRole("heading", { name: "모임" });
+  getAllSchedule.mockResolvedValue({ success: true, code: 200, data: [{ name: "민준", availableTimes: [] }, { name: "서연", availableTimes: [] }] });
+  const before = { table: getTableInfo.mock.calls.length, users: getAllSchedule.mock.calls.length, chats: getChating.mock.calls.length };
+  // 1분 타이머를 뺐다(2026-12-10): 5분이 지나도 표·참여자·대화 요청이 늘지 않는다.
+  await act(async () => {
+    jest.advanceTimersByTime(5 * 60000);
+  });
+  expect({ table: getTableInfo.mock.calls.length, users: getAllSchedule.mock.calls.length, chats: getChating.mock.calls.length }).toEqual(before);
+  expect(screen.queryByRole("button", { name: /^서연/ })).not.toBeInTheDocument();
+  await act(async () => {
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  expect(await screen.findByRole("button", { name: /^서연/ })).toBeInTheDocument();
 });
 
 test("참여 요청이 막히면(429·연결 끊김) 창에 알리고 참여 성공으로 세지 않는다", async () => {

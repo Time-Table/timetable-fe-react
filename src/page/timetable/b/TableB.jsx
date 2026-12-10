@@ -39,7 +39,6 @@ import { removeStorage, writeStorage } from "../../../utils/storage";
 
 const SAVE_PROMPT_DELAY_MS = 650;
 const TOAST_MS = 2400;
-const REFRESH_MS = 60000;
 
 /** 실패 응답을 사람이 읽을 글로. 서버 글이 있으면 그것을 쓴다. */
 const failText = (error, body, fallback) => {
@@ -630,7 +629,8 @@ export default function TableB({
     else writeTableState(tableId, { name: me || null, editing: false });
   }, [booted, me, names, users, initialShared, startEdit, tableId]);
 
-  // ---------- 1분 새로고침(보기 화면이 보이고 창·명단·입력이 없을 때만) ----------
+  // ---------- 돌아올 때 새로고침(보기 화면이 보이고 창·명단·입력이 없을 때만) ----------
+  // 다른 탭·앱에 갔다 돌아오거나 뒤로 가기로 되살아날 때만 다시 불러온다. 보고 있는 동안 1분마다 불러오던 타이머는 뺐다(2026-12-10).
   const idleRef = useRef(false);
   idleRef.current = mode === "view" && !sheet && !popKey;
   useEffect(() => {
@@ -651,11 +651,9 @@ export default function TableB({
     const onShow = (e) => {
       if (e.persisted) refresh();
     };
-    const timer = setInterval(refresh, REFRESH_MS);
     document.addEventListener("visibilitychange", refresh);
     window.addEventListener("pageshow", onShow);
     return () => {
-      clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("pageshow", onShow);
     };
