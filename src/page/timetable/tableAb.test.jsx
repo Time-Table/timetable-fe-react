@@ -333,3 +333,32 @@ test("저장소를 못 쓰는 브라우저는 실험에서 뺀다(B, 띠·기록
   expect(band()).not.toBeInTheDocument();
   expect(sentEvents("ui_view")).toHaveLength(0);
 });
+
+// 서버 확장 공지 띠(2026-12-21 사람 지시): 실험이 꺼져 있든 켜져 있든, 어느 화면이든 표 화면 맨 위에 뜬다.
+describe("공지 띠", () => {
+  const notice = () => screen.queryByRole("region", { name: "공지" });
+  beforeEach(() => {
+    jest.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-22T10:00:00+09:00"));
+  });
+
+  test("새 화면(B)에서 뜨고, 닫으면 사라진다", async () => {
+    await renderTable({ ui: "B" });
+    expect(notice()).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "공지 닫기" }));
+    expect(notice()).not.toBeInTheDocument();
+  });
+
+  test("기존 화면(A)에서는 \"새 화면\" 띠보다 위에 뜬다", async () => {
+    getTableAbState.mockResolvedValue(RUNNING);
+    localStorage.setItem("visitor_id", V_A);
+    await renderTable();
+    expect(band()).toBeInTheDocument();
+    expect(notice().compareDocumentPosition(band()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test("기간이 지나면 뜨지 않는다", async () => {
+    Date.now.mockReturnValue(Date.parse("2027-01-02T10:00:00+09:00"));
+    await renderTable({ ui: "B" });
+    expect(notice()).not.toBeInTheDocument();
+  });
+});

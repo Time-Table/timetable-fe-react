@@ -13,8 +13,10 @@ export const TABLE_UI_VOTE_KEY = "table_ui_vote_v2";
 export const CHAT_SEEN_KEY = "tt_chat_seen";
 // 랜딩 신뢰 표시(2026-10-04): 지난번에 숫자가 100명 이하라 숨겼으면 "1". 다음 방문에서 받기 전부터 자리를 비워 둔다.
 export const LANDING_STATS_HIDDEN_KEY = "tt_landing_stats_hidden";
+// 표 화면 공지 띠(2026-12-21): 이 브라우저가 공지를 닫은 횟수 { id, closes }. 세 번 닫으면 더 띄우지 않으므로 표를 옮겨도 남아야 한다.
+export const SERVER_NOTICE_KEY = "tt_server_notice";
 
-const PERSISTENT_KEYS = [ADMIN_KEY, VISITOR_KEY, SOURCE_KEY, TABLE_UI_KEY, TABLE_UI_VOTE_KEY, CHAT_SEEN_KEY, LANDING_STATS_HIDDEN_KEY];
+const PERSISTENT_KEYS = [ADMIN_KEY, VISITOR_KEY, SOURCE_KEY, TABLE_UI_KEY, TABLE_UI_VOTE_KEY, CHAT_SEEN_KEY, LANDING_STATS_HIDDEN_KEY, SERVER_NOTICE_KEY];
 
 /**
  * 저장소 읽기·쓰기·지우기. 브라우저가 사이트 저장소를 막으면(접근 자체가 예외) 값이 없는 것으로 보고 화면을 계속 그린다

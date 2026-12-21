@@ -39,6 +39,7 @@ import GroupTimeGrid from "./components/GroupTimeGrid";
 import AdSense from "../../component/AdSense";
 import Arrow from "../../assets/svg/Arrow";
 import TableUiBand from "./components/TableUiBand";
+import ServerNoticeBand from "./components/ServerNoticeBand";
 import { lazyPage } from "../../utils/lazyPage";
 
 // 새 화면(B)은 B를 볼 때만 받는다(기존 화면만 보는 사람의 첫 로딩에 넣지 않는다). 조각을 못 받으면 한 번 새로고침하고,
@@ -774,6 +775,7 @@ function TimetablePageView() {
     // 새 화면(B). 자료·공유 상태는 여기서 들고 화면·흐름은 TableB가 맡는다(확정 시안, 2026-10-01).
     return (
       <BShell>
+        <ServerNoticeBand narrowWidth={bColumnWidth} />
         {/* 띠는 실험 중인 시간 표에만. 날짜 투표 표는 늘 새 화면이라 바꿀 화면이 없다. */}
         {abOn && (
           <TableUiBand
@@ -820,6 +822,7 @@ function TimetablePageView() {
 
   return isValidTableId ? (
     <>
+      <ServerNoticeBand />
       {abOn && <TableUiBand version="A" onSwitch={handleSwitchUi} vote={uiVote} onVote={handleVoteUi} />}
       <PageWrapper>
         <Seo
