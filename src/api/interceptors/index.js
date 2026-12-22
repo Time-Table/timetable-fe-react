@@ -7,6 +7,10 @@ const instance = axios.create({
   baseURL: process.env.REACT_APP_SERVER_URL,
 });
 
+const TOO_MANY = "잠시 후 다시 시도해주세요.";
+/** 429의 본문. 우리 서버는 한국어 안내를 주지만, 도메인 앞단(Cloudflare)이 막으면 "error code: 1015"나 HTML이 온다. */
+const tooManyText = (body) => (typeof body === "string" && /[가-힣]/.test(body) && !body.includes("<") ? body : TOO_MANY);
+
 instance.interceptors.request.use(
   (config) => {
     const token = getAdminToken();
@@ -29,7 +33,7 @@ instance.interceptors.response.use(
       Swal.fire({
         icon: "warning",
         title: "요청이 너무 많습니다",
-        text: error.response.data || "잠시 후 다시 시도해주세요.",
+        text: tooManyText(error.response.data),
         confirmButtonColor: theme.color.primary,
         confirmButtonText: "확인",
       });
