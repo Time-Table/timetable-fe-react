@@ -30,7 +30,6 @@ jest.mock("../../api/visit", () => ({ trackVisit: jest.fn() }));
 // 휴대폰 배치(1024px 미만)로 그린다.
 jest.mock("../../hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 jest.mock("../../Seo", () => () => null);
-jest.mock("../../component/AdSense", () => () => null);
 // 칸 누르기와 시간 고르기만 흉내 낸다. 실제 격자 동작은 TimeGrid.test.jsx가 본다.
 // 시간 칸 버튼은 TimeGrid처럼 이미 고른 칸이면 해제, 아니면 추가하는 갱신 함수를 넘긴다.
 jest.mock("../../component/TimeGrid", () => ({ onCellClick, selectedCells = [], setSelectedCells }) => {

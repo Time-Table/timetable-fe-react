@@ -26,7 +26,6 @@ jest.mock("../../../api/blogView", () => ({ sendBlogView: jest.fn() }));
 jest.mock("../../../api/visit", () => ({ trackVisit: jest.fn() }));
 jest.mock("../../../hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 jest.mock("../../../Seo", () => () => null);
-jest.mock("../../../component/AdSense", () => ({ isReady }) => <div data-testid="ad" data-ready={String(isReady)} />);
 jest.mock("../../../component/TimeGrid", () => () => null);
 jest.mock("./confetti", () => ({ fireConfetti: jest.fn() }));
 jest.mock("sweetalert2", () => ({ fire: jest.fn(), mixin: () => ({ fire: jest.fn() }) }));
@@ -93,12 +92,11 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-test("참여자가 없으면 빈 안내를 보이고 골든·순위도 비어 있으며 광고는 준비 전이다", async () => {
+test("참여자가 없으면 빈 안내를 보이고 골든·순위도 비어 있다", async () => {
   await renderB();
   await ready();
   expect(screen.getByText("아직 아무도 없어요. 첫 번째로 참여해 보세요!")).toBeInTheDocument();
   expect(screen.queryByText("눌러서 명단 보기")).not.toBeInTheDocument();
-  expect(screen.getByTestId("ad")).toHaveAttribute("data-ready", "false");
   fireEvent.click(screen.getByRole("button", { name: "가장 많이 모이는 시간 보기" }));
   expect(screen.getByText("아직 겹치는 시간이 없어요. 첫 번째로 시간을 넣어 보세요.")).toBeInTheDocument();
 });

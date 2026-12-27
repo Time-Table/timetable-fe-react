@@ -32,7 +32,6 @@ jest.mock("../../api/visit", () => ({ trackVisit: jest.fn() }));
 let mockIsDesktop = false;
 jest.mock("../../hooks/useMediaQuery", () => ({ useMediaQuery: () => mockIsDesktop }));
 jest.mock("../../Seo", () => () => null);
-jest.mock("../../component/AdSense", () => () => null);
 jest.mock("../../component/TimeGrid", () => () => null);
 jest.mock("sweetalert2", () => ({ fire: jest.fn(), mixin: () => ({ fire: jest.fn() }) }));
 jest.mock("react-dom/test-utils", () => ({ ...jest.requireActual("react-dom/test-utils"), act: require("react").act }));

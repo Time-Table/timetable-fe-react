@@ -33,7 +33,6 @@ jest.mock("../../api/visit", () => ({ trackVisit: jest.fn() }));
 let mockIsDesktop = false;
 jest.mock("../../hooks/useMediaQuery", () => ({ useMediaQuery: () => mockIsDesktop }));
 jest.mock("../../Seo", () => () => null);
-jest.mock("../../component/AdSense", () => () => null);
 // 칸 누르기만 흉내 낸다. 실제 격자 동작은 TimeGrid.test.jsx가 본다.
 jest.mock("../../component/TimeGrid", () => ({ selectedCells = [], setSelectedCells, weekKey, timeInfo, viewMaxCount, onCellClick, showGolden = true }) => (
   <div data-testid="grid" data-week={weekKey || ""} data-max={viewMaxCount || ""} data-golden={showGolden ? "on" : "off"}

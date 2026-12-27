@@ -36,7 +36,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiUserPlus, FiShare2, FiCalendar, FiGrid, FiUsers, FiAward, FiChevronRight } from "react-icons/fi";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import GroupTimeGrid from "./components/GroupTimeGrid";
-import AdSense from "../../component/AdSense";
 import Arrow from "../../assets/svg/Arrow";
 import TableUiBand from "./components/TableUiBand";
 import ServerNoticeBand from "./components/ServerNoticeBand";
@@ -441,13 +440,6 @@ function TimetablePageView() {
     }
   };
 
-  const isAdReady =
-    isValidTableId === true &&
-    scheduleStatus === "ready" &&
-    usersScheduleList.length >= 2 &&
-    usersScheduleList.some((user) => Array.isArray(user.availableTimes) && user.availableTimes.length > 0) &&
-    timeInfo.length > 0;
-
   useEffect(() => {
     if (tableId && trackedTableId.current !== tableId) {
       trackedTableId.current = tableId;
@@ -812,7 +804,6 @@ function TimetablePageView() {
             onSaved={handleSaveSuccess}
             onReload={reloadQuietly}
             onRetry={() => refreshScheduleData({ keepOnError: true })}
-            isAdReady={isAdReady}
             onRendered={() => setBRendered(true)}
           />
         </Suspense>
@@ -860,12 +851,6 @@ function TimetablePageView() {
               <ContentPanel>
                 <AnimatePresence mode="wait">{renderContent()}</AnimatePresence>
               </ContentPanel>
-              <AdSense
-                slot="7512892307"
-                layout="in-article"
-                format="fluid"
-                isReady={isAdReady}
-              />
             </RightPanel>
           </DesktopContainer>
         ) : (
@@ -885,12 +870,6 @@ function TimetablePageView() {
               <ContentPanel>
                 <AnimatePresence mode="wait">{renderContent()}</AnimatePresence>
               </ContentPanel>
-              <AdSense
-                slot="7512892307"
-                layout="in-article"
-                format="fluid"
-                isReady={isAdReady}
-              />
             </MainContent>
           </>
         )}

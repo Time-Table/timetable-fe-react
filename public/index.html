@@ -117,9 +117,14 @@
         };
         add("https://www.googletagmanager.com/gtag/js?id=G-HTPX37RLPD");
         add("https://www.clarity.ms/tag/vi901h4ed4");
-        add("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7558566935889139", {
-          crossorigin: "anonymous",
-        });
+        // 애드센스는 바로 받지 않는다. 읽을 글이 있는 화면이 열릴 때 앱이 부르면 그때 한 번 받는다(src/App.js ArticleRoutes).
+        window.loadAdSense = function () {
+          window.loadAdSense = function () {};
+          window.adsbygoogle = window.adsbygoogle || [];
+          add("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7558566935889139", {
+            crossorigin: "anonymous",
+          });
+        };
       })();
     </script>
   </head>

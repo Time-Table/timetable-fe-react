@@ -1,6 +1,6 @@
 import "./App.css";
 import { Suspense, useEffect } from "react";
-import { Route, BrowserRouter as Router, Routes, Navigate, useLocation } from "react-router-dom";
+import { Route, BrowserRouter as Router, Routes, Navigate, Outlet, useLocation } from "react-router-dom";
 import TimetablePage from "./page/timetable/TimetablePage";
 import Header from "./component/Header";
 import QuickCreatePage from "./page/create/QuickCreatePage.jsx";
@@ -60,6 +60,18 @@ function GaPageView() {
      return null;
 }
 
+/**
+ * 읽을 글이 있는 화면 묶음. 애드센스 코드는 이 묶음이 열릴 때만 불러온다(2026-12-27 사람 결정).
+ * 테이블·빠른 만들기·오류 화면은 넣지 않는다. 글이 없는 화면에는 광고를 둘 수 없고, 애드센스 로봇은
+ * 코드가 있는 주소를 robots.txt 차단(User-agent: *)과 상관없이 열어 참여자 이름까지 읽을 수 있다.
+ */
+function ArticleRoutes() {
+     useEffect(() => {
+          window.loadAdSense?.();
+     }, []);
+     return <Outlet />;
+}
+
 function PageBoundary({ children }) {
      return <LazyPageBoundary resetKey={useLocation().pathname}>{children}</LazyPageBoundary>;
 }
@@ -85,8 +97,22 @@ function App() {
                     {/* 떼어 둔 화면을 받는 동안 자리를 잡아 둔다. 비워 두면 푸터가 헤더 밑으로 올라왔다 내려간다. */}
                     <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
                     <Routes>
-                         {/* 랜딩 A/B 1회차(2026-09-29): 같은 주소에서 방문자 절반은 v1, 절반은 v2를 본다. */}
-                         <Route path="/" element={<LandingRoute />}></Route>
+                         <Route element={<ArticleRoutes />}>
+                              {/* 랜딩 A/B 1회차(2026-09-29): 같은 주소에서 방문자 절반은 v1, 절반은 v2를 본다. */}
+                              <Route path="/" element={<LandingRoute />}></Route>
+                              <Route path="/about" element={<AboutPage />}></Route>
+                              <Route path="/guide" element={<GuidePage />}></Route>
+                              <Route
+                                   path="/appointment-scheduling-guide"
+                                   element={<GuideSchedulingPage />}
+                              ></Route>
+                              <Route path="/terms" element={<TermsPage />}></Route>
+                              <Route path="/privacy" element={<PrivacyPage />}></Route>
+                              <Route path="/contact" element={<ContactPage />}></Route>
+                              <Route path="/blog" element={<BlogListPage />}></Route>
+                         </Route>
+                         {/* 없는 글 주소는 오류 화면이라 묶음 밖에 둔다. 글을 찾으면 광고 칸(AdSense)이 코드를 부른다. */}
+                         <Route path="/blog/:id" element={<BlogDetailPage />}></Route>
                          {/* 옛 랜딩 주소. 색인과 외부 링크가 남아 있어 404 대신 정본으로 보낸다.
                              크롤러용 301은 public/_redirects 가 담당한다. */}
                          <Route path="/create" element={<Navigate to="/" replace />}></Route>
@@ -95,17 +121,6 @@ function App() {
                          <Route path="/landing-v2" element={<LandingV2Page preview />}></Route>
                          <Route path="/managerPage" element={<ManagerPage />}></Route>
                          <Route path="/table/:tableId" element={<TimetablePage />}></Route>
-                         <Route path="/about" element={<AboutPage />}></Route>
-                         <Route path="/guide" element={<GuidePage />}></Route>
-                         <Route
-                              path="/appointment-scheduling-guide"
-                              element={<GuideSchedulingPage />}
-                         ></Route>
-                         <Route path="/terms" element={<TermsPage />}></Route>
-                         <Route path="/privacy" element={<PrivacyPage />}></Route>
-                         <Route path="/contact" element={<ContactPage />}></Route>
-                         <Route path="/blog" element={<BlogListPage />}></Route>
-                         <Route path="/blog/:id" element={<BlogDetailPage />}></Route>
                          <Route path="*" element={<NotFound />}></Route>
                     </Routes>
                     </Suspense>

@@ -16,7 +16,6 @@ import {
 } from "../../../utils/tableSession";
 import { setPageHelp } from "../../../utils/pageHelp";
 import { joinFailReason, joinTypeOf, saveFailReason } from "../../../utils/failReason";
-import AdSense from "../../../component/AdSense";
 import Loader from "../components/Loading";
 import BIcon from "./BIcon";
 import BSheet from "./BSheet";
@@ -74,7 +73,6 @@ export default function TableB({
   onSaved,
   onReload,
   onRetry,
-  isAdReady,
   onRendered,
 }) {
   // 표 화면 A/B 2회차: 새 화면 내용이 처음 그려졌음을 알린다(TimetablePage가 이때 ui_view를 남긴다).
@@ -1220,8 +1218,6 @@ export default function TableB({
               ))}
             {!edit && <p className="tb-sr">{dateMode ? M.daySummaryOf(rankedDays, total) : M.summaryOf(blocks, total)}</p>}
           </section>
-
-          <AdSense slot="7512892307" layout="in-article" format="fluid" isReady={isAdReady} />
 
           <div className="tb-bar" data-floor="">
             <div className="tb-bar-in">

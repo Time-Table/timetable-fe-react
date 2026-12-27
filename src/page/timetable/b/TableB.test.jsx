@@ -30,7 +30,6 @@ jest.mock("../../../api/blogView", () => ({ sendBlogView: jest.fn() }));
 jest.mock("../../../api/visit", () => ({ trackVisit: jest.fn() }));
 jest.mock("../../../hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 jest.mock("../../../Seo", () => () => null);
-jest.mock("../../../component/AdSense", () => () => null);
 jest.mock("../../../component/TimeGrid", () => () => null);
 jest.mock("./confetti", () => ({ fireConfetti: jest.fn() }));
 jest.mock("sweetalert2", () => ({ fire: jest.fn(), mixin: () => ({ fire: jest.fn() }) }));

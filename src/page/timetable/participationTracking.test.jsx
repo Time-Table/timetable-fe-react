@@ -22,7 +22,6 @@ jest.mock("../../api/blogView", () => ({ sendBlogView: jest.fn() }));
 jest.mock("../../api/visit", () => ({ trackVisit: jest.fn() }));
 jest.mock("../../hooks/useMediaQuery", () => ({ useMediaQuery: () => true }));
 jest.mock("../../Seo", () => () => null);
-jest.mock("../../component/AdSense", () => () => null);
 jest.mock("./components/DashboardPanel", () => () => null);
 jest.mock("../../component/TimeGrid", () => ({ setSelectedCells }) => (
   <button onClick={() => setSelectedCells(["2026-09-25T09:00"])}>테스트 시간 선택</button>

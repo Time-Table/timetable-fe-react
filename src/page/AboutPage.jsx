@@ -9,7 +9,6 @@ import Seo from "../Seo";
 import { trackVisit } from "../api/visit";
 import { useNavigate } from "react-router-dom";
 import { BsLightningChargeFill } from "react-icons/bs";
-import AdSense from "../component/AdSense";
 
 export default function AboutPage() {
   const sectionsRef = useRef([]);
@@ -156,7 +155,6 @@ export default function AboutPage() {
             회원가입 없이 표 만들기
           </PrimaryButtonLarge>
         </PageWrapper>
-        <AdSense isReady={true} />
       </ContentDiv>
     </AboutPageDiv>
   );
