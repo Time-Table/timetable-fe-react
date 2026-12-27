@@ -26,31 +26,29 @@ const loadPosts = () => {
   return sandbox.module.exports.blogPosts;
 };
 
+/** 본문은 이미 마크다운이다. 눌러 보는 부품 자리만 글로 바꾸고 사이트 안 주소를 온전한 주소로 적는다. */
 const toMarkdown = (post) => {
   const body = post.content
-    .split("\n\n")
-    .map((paragraph) => (paragraph.startsWith("■ ") ? `## ${paragraph.slice(2).trim()}` : paragraph.trim()))
-    .join("\n\n");
-  const faq = (post.faq || [])
-    .map(({ q, a }) => `### ${q}\n\n${a}`)
-    .join("\n\n");
+    .replace(/\[\[(.+?)\]\]/g, "(눌러 보는 $1는 위 URL의 화면에 있다.)")
+    .replace(/\]\(\//g, `](${SITE_URL}/`);
+  const faq = post.faq.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n");
   return [
     `# ${post.title}`,
     "",
     `- URL: ${SITE_URL}/blog/${post.slug}`,
-    `- 발행: ${post.date}${post.updated ? ` · 수정: ${post.updated}` : ""}`,
+    `- 발행: ${post.date} · 수정: ${post.updated}`,
     `- 저자: ${post.author}`,
     `- 분류: ${post.category}`,
     "",
-    `> ${post.summary}`,
+    `> ${post.lead}`,
     "",
     body,
-    faq ? `\n## 자주 묻는 질문\n\n${faq}` : "",
+    `\n## 자주 묻는 질문\n\n${faq}`,
   ].join("\n");
 };
 
 const build = () => {
-  const posts = [...loadPosts()].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const posts = loadPosts();
 
   const index = `# 타임테이블 (Timetable)
 
@@ -64,9 +62,9 @@ const build = () => {
 - [약속 조율 완전 가이드](${SITE_URL}/appointment-scheduling-guide): 3명 이상 약속 조율이 어려운 이유와 카카오톡 투표·엑셀·When2meet·전용 도구 비교
 - [이용 가이드](${SITE_URL}/guide): 테이블 생성부터 골든타임 확인까지 5단계
 - [서비스 소개](${SITE_URL}/about)
-- [블로그 목록](${SITE_URL}/blog)
+- [약속 잡기 글 모음](${SITE_URL}/blog)
 
-## 블로그 글 (최신순)
+## 글
 
 ${posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.summary}`).join("\n")}
 
@@ -78,7 +76,7 @@ ${posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.summary}`).j
 - [전체 글 전문 (마크다운)](${SITE_URL}/llms-full.txt)
 `;
 
-  const full = `# 타임테이블 블로그 전문\n\n> ${posts.length}편. 각 글의 정본 URL은 글머리에 있다. 생성일 ${new Date().toISOString().slice(0, 10)}.\n\n---\n\n${posts
+  const full = `# 타임테이블 블로그 전문\n\n> ${posts.length}편. 각 글의 정본 URL은 글머리에 있다. 생성일 ${new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" })}.\n\n---\n\n${posts
     .map(toMarkdown)
     .join("\n\n---\n\n")}\n`;
 

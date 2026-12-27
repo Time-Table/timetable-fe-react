@@ -68,7 +68,7 @@ const Footer = () => {
             <Link to="/appointment-scheduling-guide">약속 조율 가이드</Link>
             <Link to="/about">소개</Link>
             <Link to="/guide">이용 가이드</Link>
-            <Link to="/blog">칼럼/가이드</Link>
+            <Link to="/blog">글 모음</Link>
           </LinkGroup>
           <LinkGroup>
             <h4>정책</h4>

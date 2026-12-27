@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import theme from "../theme";
 import Seo, { SITE_URL } from "../Seo";
+import { blogPosts } from "../data/blogPosts";
 
 /**
  * 필라 페이지. "약속 조율"이라는 핵심 검색어를 정면으로 받는 대표 문서다.
@@ -45,12 +46,12 @@ const METHODS = [
   {
     name: "엑셀 · 구글 시트",
     good: "칸을 원하는 대로 만들 수 있고 기록이 남는다",
-    bad: "링크를 열고 자기 줄을 찾아 색칠하는 과정이 번거로워 응답률이 낮다. 실수로 남의 칸을 지우기도 한다",
+    bad: "자기 칸을 찾아 넣어야 하고 실수로 남의 칸을 지우기도 한다. 휴대폰에서 고치려면 시트 앱을 내려받아 로그인해야 한다",
   },
   {
     name: "When2meet",
     good: "드래그로 시간을 칠하는 방식이 직관적이다",
-    bad: "영문 인터페이스라 안내가 한 번 더 필요하고, 모바일에서 칸이 작아 오조작이 잦다",
+    bad: "안내 문구가 영어라 쓰는 법을 한 번 더 알려 줘야 할 수 있다",
   },
   {
     name: "타임테이블",
@@ -59,12 +60,7 @@ const METHODS = [
   },
 ];
 
-const RELATED = [
-  { to: "/blog/group-project-schedule-coordination", label: "조별 과제 시간 조율 전략" },
-  { to: "/blog/remote-meeting-time-scheduling", label: "원격 회의 시간 정하는 법" },
-  { to: "/blog/large-event-schedule-checklist", label: "대규모 행사 일정 조율 체크리스트" },
-  { to: "/blog/meeting-agenda-and-time-limits", label: "회의 아젠다와 시간 제한 기술" },
-];
+const RELATED = blogPosts.map(({ slug, title }) => ({ to: `/blog/${slug}`, label: title }));
 
 export default function GuideSchedulingPage() {
   const pageUrl = `${SITE_URL}/appointment-scheduling-guide`;
@@ -224,7 +220,8 @@ export default function GuideSchedulingPage() {
               공통으로 통하는 원칙은 두 가지입니다. 첫째, <strong>응답 기한을 정해 알립니다.</strong>{" "}
               기한이 없으면 답이 계속 늦어집니다. 사흘 정도가 적당합니다. 둘째,{" "}
               <strong>후보 범위를 너무 넓게 잡지 않습니다.</strong> 한 달을 통째로 열면 오히려
-              고르기 어려워집니다. 1~2주가 응답률이 가장 좋습니다.
+              고르기 어려워집니다. 일주일 안팎이면 됩니다. 실제 표에서 센 숫자는{" "}
+              <Link to="/blog/friends-gathering-scheduling-tips">단체 약속 날짜 정하기</Link>에 있습니다.
             </p>
           </Section>
 

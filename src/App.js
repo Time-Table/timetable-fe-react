@@ -3,6 +3,7 @@ import { Suspense, useEffect } from "react";
 import { Route, BrowserRouter as Router, Routes, Navigate, Outlet, useLocation } from "react-router-dom";
 import TimetablePage from "./page/timetable/TimetablePage";
 import Header from "./component/Header";
+import ArticleNav from "./component/ArticleNav";
 import QuickCreatePage from "./page/create/QuickCreatePage.jsx";
 import GuidePage from "./page/GuidePage";
 import GuideSchedulingPage from "./page/GuideSchedulingPage";
@@ -93,6 +94,7 @@ function App() {
                     {/* 서비스 스키마. 컴포넌트가 스스로 정본 랜딩("/")에서만 렌더한다. */}
                     <ServiceJsonLd />
                     <ConditionalHeader />
+                    <ArticleNav />
                     <PageBoundary>
                     {/* 떼어 둔 화면을 받는 동안 자리를 잡아 둔다. 비워 두면 푸터가 헤더 밑으로 올라왔다 내려간다. */}
                     <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
